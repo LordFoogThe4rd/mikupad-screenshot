@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name            mikupad screenshot
 // @namespace       http://tampermonkey.net/
-// @version         1.0.0
+// @version         1.0.1
 // @description     Render a selection of your story as a quote
 // @include         *lmg-anon.github.io/mikupad/mikupad.html
 // @include         *localhost:3000*
@@ -14,6 +14,7 @@
 // @grant           GM_addStyle
 // @grant           GM_xmlhttpRequest
 // @grant           unsafeWindow
+// @downloadURL     https://github.com/LordFoogThe4rd/mikupad-screenshot/raw/refs/heads/main/mikupad_screenshot.user.js
 // ==/UserScript==
 
 (function(){
