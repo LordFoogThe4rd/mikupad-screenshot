@@ -28,7 +28,8 @@ After installing the script, two new buttons will appear above the main text are
 
 *   **Background Image URL**: A URL to an image to use as the background for the quote card.
 *   **Background Color**: A CSS color code (e.g., `#121212`) used if no background image is provided.
-*   **Story Text Font**: The font family to use for the main text (e.g., `Open Sans`, `Roboto`).
+*   **Story Text Font**: The font family to use for the main story text.
+*   **General Text Font**: The font family to use for other text elements.
 *   **Font Weight**: The thickness of the font (e.g., `400` for normal, `700` for bold).
 *   **Font Size / Line Height**: Controls the size and spacing of the text in pixels.
 *   **General Text Color**: The color for User text and general content.
@@ -58,4 +59,7 @@ This script is designed to run on:
 *   The official Mikupad site: `https://lmg-anon.github.io/mikupad/mikupad.html`
 *   Local instances of Mikupad (e.g., `localhost:3000`).
 
-**Note**: The script relies on the internal React structure of Mikupad (`__reactFiber`) to accurately distinguish between AI and User text. Major updates to Mikupad may break this specific coloring functionality, though the screenshot feature will likely fall back to plain text.
+## Notes
+
+* The script relies on the internal React structure of Mikupad (`__reactFiber`) to accurately distinguish between AI and User text. Major updates to Mikupad may break this specific coloring functionality, though the screenshot feature will likely fall back to plain text.
+* Custom fonts must be installed on your system or loaded with CSS.

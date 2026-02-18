@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name            mikupad screenshot
 // @namespace       http://tampermonkey.net/
-// @version         1.0.2
+// @version         1.0.3
 // @description     Render a selection of your story as a quote
 // @include         *lmg-anon.github.io/mikupad/mikupad.html
 // @include         *localhost:3000*
@@ -46,12 +46,12 @@
                 'default': '#121212'
             },
             'storyFont': {
-                'label': 'Story Text Font (must be installed on your system or loaded with external CSS)',
+                'label': 'Story Text Font',
                 'type': 'text',
                 'default': 'Open Sans'
             },
             'generalFont': {
-                'label': 'General Text Font (must be installed on your system or loaded with external CSS)',
+                'label': 'General Text Font',
                 'type': 'text',
                 'default': 'Open Sans'
             },
@@ -87,7 +87,35 @@
             },
         },
         'events': {
-            'init': onInit
+            'init': onInit,
+            'save': function () {
+                const styleEl = document.getElementById('mikupad-screenshot-css');
+                if (!styleEl) return;
+
+                try {
+                    const sheet = styleEl.sheet;
+                    let rules = sheet.cssRules;
+                    for (let i = 0; i < rules.length; i++) {
+                        switch (rules[i].selectorText) {
+                            case ".novel-excerpt-container":
+                                rules[i].style.fontFamily = gmc.get('generalFont');
+                                break
+                            case ".novel-gold":
+                                rules[i].style.color = gmc.get('aiTextColor');
+                                break
+                            case ".box-ai":
+                                rules[i].style.backgroundColor = gmc.get('aiTextColor');
+                                break
+                            case ".box-user":
+                                rules[i].style.backgroundColor = gmc.get('fontColor');
+                                break
+                        }
+                    }
+                }
+                catch (error) {
+                    console.error("Error while updating styles: ", error)
+                }
+            }
         }
     });
 
@@ -112,7 +140,7 @@
         screenshotBtn.onclick = takeScreenshot;
 
         // Inject the CSS needed for the screenshot layout
-        GM_addStyle(`
+        const css = `
             #screenshot-staging-area {
                 position: absolute;
                 left: -9999px;
@@ -141,7 +169,12 @@
             .novel-footer-right { display: flex; align-items: center; }
             .novel-avatar { width: 30px; height: 30px; margin: 0 12px; object-fit: cover; background: #333; }
             .novel-model-name { font-weight: 700; }
-        `);
+        `;
+
+        const style = document.createElement('style');
+        style.id = 'mikupad-screenshot-css';
+        style.textContent = css;
+        document.head.appendChild(style);
     }
 
     function getPromptChunks() {
