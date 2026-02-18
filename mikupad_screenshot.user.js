@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name            mikupad screenshot
 // @namespace       http://tampermonkey.net/
-// @version         1.0.1
+// @version         1.0.2
 // @description     Render a selection of your story as a quote
 // @include         *lmg-anon.github.io/mikupad/mikupad.html
 // @include         *localhost:3000*
@@ -47,6 +47,11 @@
             },
             'storyFont': {
                 'label': 'Story Text Font (must be installed on your system or loaded with external CSS)',
+                'type': 'text',
+                'default': 'Open Sans'
+            },
+            'generalFont': {
+                'label': 'General Text Font (must be installed on your system or loaded with external CSS)',
                 'type': 'text',
                 'default': 'Open Sans'
             },
@@ -119,6 +124,7 @@
                 box-sizing: border-box;
                 display: flex;
                 flex-direction: column;
+                font-family: ${gmc.get('generalFont')}, sans-serif;
             }
             .novel-gold { color: ${gmc.get('aiTextColor')}; }
             .novel-grey { color: #777777; }
