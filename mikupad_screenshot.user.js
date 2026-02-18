@@ -46,7 +46,7 @@
                 'default': '#121212'
             },
             'storyFont': {
-                'label': 'Story Text Font',
+                'label': 'Story Text Font (must be installed on your system or loaded with external CSS)',
                 'type': 'text',
                 'default': 'Open Sans'
             },
